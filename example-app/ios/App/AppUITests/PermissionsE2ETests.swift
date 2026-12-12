@@ -34,11 +34,16 @@ final class PermissionsE2ETests: XCTestCase {
 
         // The geolocation-state span starts at "unknown" and flips to a concrete
         // PermissionState once the native checkPermissions() call resolves.
-        let resolved = NSPredicate(format: "label == 'granted' OR label == 'denied' OR label == 'prompt'")
+        // Newer WebKit exposes the inline "geolocation: <span>" line as one
+        // static text, so match on the whole line rather than the bare value.
+        let resolved = NSPredicate(
+            format: "label CONTAINS 'geolocation: granted' OR label CONTAINS 'geolocation: denied'"
+                + " OR label CONTAINS 'geolocation: prompt'"
+        )
         let stateEl = webView.staticTexts.matching(resolved).firstMatch
         XCTAssert(
             stateEl.waitForExistence(timeout: 10),
-            "checkPermissions() round-trip did not resolve to a concrete state"
+            "checkPermissions() round-trip did not resolve to a concrete state. UI: \(webView.debugDescription)"
         )
     }
 }
