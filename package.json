@@ -21,7 +21,8 @@
     "dist/",
     "ios/Plugin/",
     "GachlabCapacitorPermissions.podspec",
-    "Package.swift"
+    "Package.swift",
+    "android/proguard-rules.pro"
   ],
   "author": "Guillermo Carrillo",
   "license": "MIT",
@@ -59,9 +60,9 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.0.1",
-    "@capacitor/core": "^8.0.1",
-    "@capacitor/ios": "^8.0.1",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
     "prettier": "^3.8.0",
@@ -73,7 +74,7 @@
     "esbuild": "^0.28.0"
   },
   "peerDependencies": {
-    "@capacitor/core": "^8.0.1"
+    "@capacitor/core": ">=9.0.0"
   },
   "publishConfig": {
     "access": "public"
