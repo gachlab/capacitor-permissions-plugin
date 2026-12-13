@@ -73,7 +73,9 @@ jobs:
           profile: Nexus 6
           avd-name: android-e2e
           force-avd-creation: false
-          emulator-options: -no-window -no-audio -no-boot-anim
+          # The self-hosted runner reuses one AVD across repos; never write its
+          # snapshot back, or the next job inherits whatever app/state this one left.
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot-save
           enable-hw-acceleration: true
           script: >-
             .github/scripts/integration-permissions.sh &&
